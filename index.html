@@ -7,6 +7,7 @@
 <meta name="description" content="Montaherul Islam is a Full Stack Web Developer from Chattogram, Bangladesh, building web applications with ASP.NET Core, C#, SQL Server, JavaScript and React. CSE student at IIUC.">
 <meta name="theme-color" content="#070a07">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a07'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='%23a3e635' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="styles.css">
 <script src="assets.js" defer></script>
 <script src="script.js" defer></script>
@@ -36,6 +37,9 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-floor" aria-hidden="true"></div>
     <div class="hero-copy reveal">
       <p class="availability"><span class="dot" aria-hidden="true"></span> Available for opportunities</p>
       <p class="hero-hello">Hi, I&rsquo;m</p>
@@ -63,6 +67,8 @@
     </div>
 
     <div class="badge-scene reveal" id="badgeScene" aria-label="Interactive ID badge of Montaherul Islam. Move your mouse over it to tilt.">
+      <div class="orbit orbit-a" aria-hidden="true"></div>
+      <div class="orbit orbit-b" aria-hidden="true"></div>
       <div class="lanyard" aria-hidden="true">
         <span class="strap strap-left"></span>
         <span class="strap strap-right"></span>
@@ -87,6 +93,10 @@
           <span class="barcode" aria-hidden="true"></span>
         </div>
       </div>
+      <span class="float-chip chip-a" aria-hidden="true">C#</span>
+      <span class="float-chip chip-b" aria-hidden="true">ASP.NET Core</span>
+      <span class="float-chip chip-c" aria-hidden="true">SQL Server</span>
+      <span class="float-chip chip-d" aria-hidden="true">React</span>
       <p class="badge-hint" aria-hidden="true">Move your mouse — the badge tilts in 3D</p>
     </div>
   </section>
@@ -322,6 +332,16 @@
 
   <!-- ============ CONTACT ============ -->
   <section class="section contact" id="contact">
+    <div class="cube-scene" aria-hidden="true">
+      <div class="cube">
+        <span class="cube-face face-front">MI</span>
+        <span class="cube-face face-back">&lt;/&gt;</span>
+        <span class="cube-face face-right">C#</span>
+        <span class="cube-face face-left">SQL</span>
+        <span class="cube-face face-top">.NET</span>
+        <span class="cube-face face-bottom">JS</span>
+      </div>
+    </div>
     <div class="section-head reveal">
       <p class="kicker">Get in touch</p>
       <h2>Have a project in mind?<br>Let&rsquo;s build something great together.</h2>
