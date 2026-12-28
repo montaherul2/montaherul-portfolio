@@ -1,382 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Montaherul Islam — Full Stack Web Developer</title>
-<meta name="description" content="Montaherul Islam is a Full Stack Web Developer from Chattogram, Bangladesh, building web applications with ASP.NET Core, C#, SQL Server, JavaScript and React. CSE student at IIUC.">
-<meta name="theme-color" content="#070a07">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a07'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='%23a3e635' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="styles.css?v=3d2">
-<script src="assets.js" defer></script>
-<script src="script.js?v=3d2" defer></script>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='24' font-weight='bold' fill='%2300E5FF' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<header class="nav-wrap">
-  <nav class="nav" aria-label="Main navigation">
-    <a class="logo" href="#home" aria-label="Montaherul Islam — home">MI<span>.</span></a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+    <!-- Primary SEO -->
+    <title>Montaherul Islam — Full Stack Web Developer | ASP.NET Core, C#, React</title>
+    <meta
+      name="description"
+      content="Montaherul Islam is a Full Stack Web Developer from Chattogram, Bangladesh and a CSE student at International Islamic University Chittagong (IIUC), building secure web applications with ASP.NET Core, C#, SQL Server, React and JavaScript."
+    />
+    <meta
+      name="keywords"
+      content="Montaherul Islam, Montaherul Islam developer, Montaherul IIUC, Full Stack Web Developer Chattogram, ASP.NET Core developer Bangladesh, C# developer, React developer, SQL Server developer, IIUC CSE"
+    />
+    <meta name="author" content="Montaherul Islam" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="canonical" href="https://montaherul.iiuc.dev/" />
 
-<main id="main">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Montaherul Islam" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://montaherul.iiuc.dev/" />
+    <meta property="og:title" content="Montaherul Islam — Full Stack Web Developer | ASP.NET Core, C#, React" />
+    <meta
+      property="og:description"
+      content="Full Stack Web Developer from Chattogram, Bangladesh (IIUC CSE). I build secure, scalable web applications with ASP.NET Core, C#, SQL Server and React."
+    />
+    <meta property="og:image" content="https://montaherul.iiuc.dev/images/portrait.jpg" />
+    <meta property="og:image:alt" content="Montaherul Islam — Full Stack Web Developer, Chattogram, Bangladesh" />
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-floor" aria-hidden="true"></div>
-    <div class="hero-copy reveal">
-      <p class="availability"><span class="dot" aria-hidden="true"></span> Available for opportunities</p>
-      <p class="hero-hello">Hi, I&rsquo;m</p>
-      <h1>Montaherul <span>Islam</span></h1>
-      <p class="hero-role"><span id="roleRotator">Full Stack Web Developer</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="hero-text">
-        I build modern web applications from Chattogram, Bangladesh — clean back-end logic in
-        ASP.NET Core and C#, solid SQL Server data design, and front ends people actually enjoy using.
-        I care about security, clean architecture, and shipping things that work in the real world.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View my projects</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-      <ul class="socials" aria-label="Social links">
-        <li><a href="https://github.com/montaherul" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/montaherul" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:islammontaherul@gmail.com">Email</a></li>
-      </ul>
-      <dl class="stats">
-        <div><dt>8+</dt><dd>Projects built</dd></div>
-        <div><dt>10+</dt><dd>Technologies</dd></div>
-        <div><dt>IIUC</dt><dd>CSE, class of 2027</dd></div>
-      </dl>
-    </div>
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Montaherul Islam — Full Stack Web Developer | ASP.NET Core, C#, React" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Web Developer from Chattogram, Bangladesh (IIUC CSE). ASP.NET Core · C# · SQL Server · React · AI Systems."
+    />
+    <meta name="twitter:image" content="https://montaherul.iiuc.dev/images/portrait.jpg" />
+    <meta name="twitter:image:alt" content="Montaherul Islam — Full Stack Web Developer, Chattogram, Bangladesh" />
 
-    <div class="badge-scene reveal" id="badgeScene" aria-label="Interactive ID badge of Montaherul Islam. Move your mouse over it to tilt.">
-      <div class="orbit orbit-a" aria-hidden="true"></div>
-      <div class="orbit orbit-b" aria-hidden="true"></div>
-      <div class="lanyard" aria-hidden="true">
-        <span class="strap strap-left"></span>
-        <span class="strap strap-right"></span>
-        <span class="clip"></span>
-      </div>
-      <div class="badge" id="badge">
-        <div class="badge-shine" aria-hidden="true"></div>
-        <div class="badge-head">
-          <span class="badge-logo">MI<span>.</span></span>
-          <span class="badge-tag">DEVELOPER&nbsp;ID</span>
-        </div>
-        <img class="badge-photo" data-asset="portrait" alt="Portrait of Montaherul Islam in a black suit" width="640" height="640">
-        <div class="badge-body">
-          <p class="badge-name">Montaherul Islam</p>
-          <p class="badge-role">Full Stack Web Developer</p>
-          <ul class="badge-chips" aria-label="Core stack">
-            <li>ASP.NET Core</li><li>C#</li><li>SQL Server</li><li>React</li>
-          </ul>
-        </div>
-        <div class="badge-foot">
-          <span>Chattogram, Bangladesh</span>
-          <span class="barcode" aria-hidden="true"></span>
-        </div>
-      </div>
-      <span class="float-chip chip-a" aria-hidden="true">C#</span>
-      <span class="float-chip chip-b" aria-hidden="true">ASP.NET Core</span>
-      <span class="float-chip chip-c" aria-hidden="true">SQL Server</span>
-      <span class="float-chip chip-d" aria-hidden="true">React</span>
-      <p class="badge-hint" aria-hidden="true">Move your mouse — the badge tilts in 3D</p>
-    </div>
-  </section>
+    <!-- Structured data: Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Montaherul Islam",
+        "url": "https://montaherul.iiuc.dev/",
+        "image": "https://montaherul.iiuc.dev/images/portrait.jpg",
+        "jobTitle": "Full Stack Web Developer",
+        "description": "Full Stack Web Developer from Chattogram, Bangladesh, building secure web applications with ASP.NET Core, C#, SQL Server, React and JavaScript.",
+        "email": "islammontaherul@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chattogram",
+          "addressCountry": "BD"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "International Islamic University Chittagong (IIUC)"
+        },
+        "sameAs": [
+          "https://github.com/montaherul",
+          "https://linkedin.com/in/montaherul",
+          "https://montaherulislam.me"
+        ],
+        "knowsAbout": [
+          "ASP.NET Core",
+          "C#",
+          "SQL Server",
+          "React",
+          "JavaScript",
+          "Cybersecurity",
+          "Artificial Intelligence"
+        ]
+      }
+    </script>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="section-head reveal">
-      <p class="kicker">About me</p>
-      <h2>Who I am</h2>
-    </div>
-    <div class="about-grid">
-      <figure class="about-photo reveal">
-        <img data-asset="about" alt="Montaherul Islam in a blue suit at an event venue" width="720" height="714" loading="lazy">
-      </figure>
-      <div class="about-copy reveal">
-        <p>
-          I&rsquo;m a Computer Science &amp; Engineering student at the International Islamic University
-          Chittagong (IIUC) and a full stack developer who likes building complete products — from the
-          database schema to the last button on the screen.
-        </p>
-        <p>
-          My main stack is ASP.NET Core, C# and SQL Server, and I also work with JavaScript, React and
-          Node.js. Outside coursework I&rsquo;ve built a healthcare referral platform, a live campus map,
-          an AI tutoring system, and a few management systems for schools, hospitals and course enrollment.
-        </p>
-        <p>
-          I&rsquo;m drawn to cybersecurity and AI-assisted development too — I want the software I ship to
-          be secure by design, not patched up afterwards.
-        </p>
-        <div class="focus-cards">
-          <article>
-            <h3>Web engineering</h3>
-            <p>Responsive interfaces, REST APIs and database-backed systems that hold up under real use.</p>
-          </article>
-          <article>
-            <h3>Security mindset</h3>
-            <p>Role-based access, safe authentication and defensive thinking in every layer of the stack.</p>
-          </article>
-          <article>
-            <h3>AI exploration</h3>
-            <p>Multi-agent systems and machine learning applied to practical problems, like student tutoring.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="section" id="experience">
-    <div class="section-head reveal">
-      <p class="kicker">My journey</p>
-      <h2>Experience &amp; education</h2>
-    </div>
-    <ol class="timeline">
-      <li class="reveal">
-        <p class="timeline-date">Aug 2026 — Oct 2026</p>
-        <h3>Software Development Intern</h3>
-        <p class="timeline-org">Unifera IT · Remote</p>
-        <p>Built responsive web interfaces, worked on REST APIs and database tasks with JavaScript,
-           ASP.NET Core, SQL Server and Git as part of a remote development team.</p>
-      </li>
-      <li class="reveal">
-        <p class="timeline-date">2022 — Present</p>
-        <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-        <p class="timeline-org">International Islamic University Chittagong (IIUC) · Expected graduation July 2027</p>
-        <p>Focused on software engineering, databases, networks and cybersecurity, with hands-on
-           projects in C#, SQL, data structures and web development alongside the coursework.</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section class="section" id="projects">
-    <div class="section-head reveal">
-      <p class="kicker">What I&rsquo;ve built</p>
-      <h2>Projects</h2>
-    </div>
-
-    <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-btn" data-filter="web" aria-pressed="false">Web apps</button>
-      <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; data</button>
-      <button class="filter-btn" data-filter="frontend" aria-pressed="false">Front end</button>
-    </div>
-
-    <div class="project-grid" id="projectGrid">
-      <article class="project-card reveal" data-cat="web ai">
-        <p class="project-kind">Healthcare platform</p>
-        <h3>CareSynapse</h3>
-        <p>A referral and hospital-capacity platform that helps patients and doctors find the right
-           facility faster, with role-based views for patients, doctors, ambulance teams and admins.</p>
-        <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Healthcare</li></ul>
-        <a class="project-link" href="https://github.com/montaherul/CareSynapse" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </article>
-
-      <article class="project-card reveal" data-cat="web">
-        <p class="project-kind">Live map</p>
-        <h3>IIUC Live Campus Map</h3>
-        <p>An interactive map of the IIUC campus with place search, directions and opt-in live location
-           sharing, built with a team of eight students.</p>
-        <ul class="tags"><li>Leaflet</li><li>MapLibre</li><li>Node.js</li><li>Socket.IO</li></ul>
-        <a class="project-link" href="https://github.com/montaherul/IIUC_Map" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </article>
-
-      <article class="project-card reveal" data-cat="ai web">
-        <p class="project-kind">AI tutoring</p>
-        <h3>EduPilot AI</h3>
-        <p>A multi-agent AI tutoring system that tracks what a student has mastered using Bayesian
-           Knowledge Tracing and adapts lessons to fill the gaps.</p>
-        <ul class="tags"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>Machine learning</li></ul>
-        <a class="project-link" href="https://github.com/montaherul/edupilotai" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-      </article>
-
-      <article class="project-card reveal" data-cat="web">
-        <p class="project-kind">Management system</p>
-        <h3>School Management System</h3>
-        <p>A full school ERP covering admissions, attendance, examinations, fees, employee management
-           and reporting, with secure role-based authentication.</p>
-        <ul class="tags"><li>ASP.NET Core 8</li><li>EF Core</li><li>SQL Server</li><li>C#</li></ul>
-      </article>
-
-      <article class="project-card reveal" data-cat="web">
-        <p class="project-kind">Management system</p>
-        <h3>Hospital Management System</h3>
-        <p>A hospital platform for managing patients, doctors and day-to-day operations, designed around
-           a clean relational schema and role-based workflows.</p>
-        <ul class="tags"><li>ASP.NET Core</li><li>SQL Server</li><li>C#</li></ul>
-      </article>
-
-      <article class="project-card reveal" data-cat="web">
-        <p class="project-kind">Management system</p>
-        <h3>Course Enrollment System</h3>
-        <p>A course registration platform with separate student and admin roles, prerequisite validation
-           and structured enrollment workflows.</p>
-        <ul class="tags"><li>Java</li><li>SQL</li><li>Role-based access</li></ul>
-      </article>
-
-      <article class="project-card reveal" data-cat="frontend">
-        <p class="project-kind">E-commerce front end</p>
-        <h3>Smart Shop</h3>
-        <p>A multi-page e-commerce front end — home, product listing, product details, checkout and
-           reviews — with a responsive layout and clear navigation throughout.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-      </article>
-
-      <article class="project-card reveal" data-cat="frontend">
-        <p class="project-kind">Browser game</p>
-        <h3>Tic Tac Toe Game</h3>
-        <p>A two-player tic-tac-toe game in the browser with score tracking and a clean, responsive board.</p>
-        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ CERTIFICATES ============ -->
-  <section class="section" id="certificates">
-    <div class="section-head reveal">
-      <p class="kicker">Learning &amp; community</p>
-      <h2>Certificates</h2>
-    </div>
-    <div class="cert-grid">
-      <figure class="cert-card reveal">
-        <button class="cert-thumb" data-cert="certCse" data-title="IIUC CSE Fest 2026 — Certificate of Appreciation" aria-label="Enlarge certificate: IIUC CSE Fest 2026">
-          <img data-asset="certCse" alt="Certificate of Appreciation for participating in IIUC CSE Fest 2026" width="900" height="636" loading="lazy">
-        </button>
-        <figcaption>
-          <h3>IIUC CSE Fest 2026</h3>
-          <p>Certificate of Appreciation · Dept. of CSE, IIUC · 2026</p>
-        </figcaption>
-      </figure>
-
-      <figure class="cert-card reveal">
-        <button class="cert-thumb" data-cert="certCyber" data-title="CyberQuest 101: From Curiosity to Exploits — IIUC Cyber Security Club" aria-label="Enlarge certificate: CyberQuest 101 workshop">
-          <img data-asset="certCyber" alt="Certificate of Participation for the CyberQuest 101 workshop by IIUC Cyber Security Club" width="900" height="636" loading="lazy">
-        </button>
-        <figcaption>
-          <h3>CyberQuest 101: From Curiosity to Exploits</h3>
-          <p>Workshop participation · IIUC Cyber Security Club · September 2025</p>
-        </figcaption>
-      </figure>
-
-      <figure class="cert-card reveal">
-        <button class="cert-thumb" data-cert="certIeee" data-title="The Role of Deep Learning in Biomedical Image Analysis — IEEE Computer Society IIUC Student Branch" aria-label="Enlarge certificate: IEEE deep learning seminar">
-          <img data-asset="certIeee" alt="Certificate of Participation for the deep learning in biomedical image analysis seminar at IIUC Tech Fest 2025" width="900" height="636" loading="lazy">
-        </button>
-        <figcaption>
-          <h3>Deep Learning in Biomedical Image Analysis</h3>
-          <p>Seminar participation · IEEE CS IIUC Student Branch, IIUC Tech Fest · November 2025</p>
-        </figcaption>
-      </figure>
-
-      <figure class="cert-card reveal">
-        <button class="cert-thumb" data-cert="certThesis" data-title="Thesis Roadmap workshop — Compete With Hikmah" aria-label="Enlarge certificate: Thesis Roadmap workshop">
-          <img data-asset="certThesis" alt="Certificate of Completion for the Thesis Roadmap workshop by Compete With Hikmah" width="900" height="636" loading="lazy">
-        </button>
-        <figcaption>
-          <h3>Thesis Roadmap Workshop</h3>
-          <p>Certificate of Completion · Compete With Hikmah · September 2026</p>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="section" id="skills">
-    <div class="section-head reveal">
-      <p class="kicker">My toolbox</p>
-      <h2>Skills</h2>
-    </div>
-    <div class="skill-grid">
-      <article class="skill-card reveal">
-        <h3>Languages</h3>
-        <ul class="tags"><li>C#</li><li>JavaScript</li><li>Java</li><li>Python</li><li>C++</li><li>SQL</li></ul>
-      </article>
-      <article class="skill-card reveal">
-        <h3>Back end</h3>
-        <ul class="tags"><li>ASP.NET Core</li><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Entity Framework</li></ul>
-      </article>
-      <article class="skill-card reveal">
-        <h3>Front end</h3>
-        <ul class="tags"><li>React</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>Bootstrap</li></ul>
-      </article>
-      <article class="skill-card reveal">
-        <h3>Database &amp; tools</h3>
-        <ul class="tags"><li>SQL Server</li><li>MySQL</li><li>MongoDB</li><li>Git &amp; GitHub</li><li>VS Code</li></ul>
-      </article>
-      <article class="skill-card reveal">
-        <h3>Also exploring</h3>
-        <ul class="tags"><li>Cybersecurity</li><li>Machine learning</li><li>UI/UX design</li><li>Clean architecture</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="section contact" id="contact">
-    <div class="cube-scene" aria-hidden="true">
-      <div class="cube">
-        <span class="cube-face face-front">MI</span>
-        <span class="cube-face face-back">&lt;/&gt;</span>
-        <span class="cube-face face-right">C#</span>
-        <span class="cube-face face-left">SQL</span>
-        <span class="cube-face face-top">.NET</span>
-        <span class="cube-face face-bottom">JS</span>
-      </div>
-    </div>
-    <div class="section-head reveal">
-      <p class="kicker">Get in touch</p>
-      <h2>Have a project in mind?<br>Let&rsquo;s build something great together.</h2>
-    </div>
-    <p class="contact-text reveal">
-      I&rsquo;m based in Chattogram, Bangladesh, and open to remote work, freelance projects and
-      full-time opportunities. The fastest way to reach me is email.
-    </p>
-    <div class="contact-actions reveal">
-      <a class="btn btn-primary" href="mailto:islammontaherul@gmail.com">islammontaherul@gmail.com</a>
-      <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
-    </div>
-    <ul class="contact-links reveal">
-      <li><span>GitHub</span><a href="https://github.com/montaherul" target="_blank" rel="noopener">github.com/montaherul</a></li>
-      <li><span>LinkedIn</span><a href="https://linkedin.com/in/montaherul" target="_blank" rel="noopener">linkedin.com/in/montaherul</a></li>
-      <li><span>Website</span><a href="https://montaherulislam.me" target="_blank" rel="noopener">montaherulislam.me</a></li>
-      <li><span>Location</span><span class="contact-plain">Chattogram, Bangladesh</span></li>
-    </ul>
-  </section>
-</main>
-
-<footer class="footer">
-  <p>&copy; <span id="year">2026</span> Montaherul Islam. Designed &amp; built by hand — no templates, no trackers.</p>
-  <a href="#home">Back to top &uarr;</a>
-</footer>
-
-<dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
-  <div class="lightbox-inner">
-    <div class="lightbox-head">
-      <h3 id="lightboxTitle">Certificate</h3>
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close certificate view">&times;</button>
-    </div>
-    <img id="lightboxImg" alt="">
-  </div>
-</dialog>
-
-</body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

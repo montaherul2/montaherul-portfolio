@@ -1,0 +1,269 @@
+{
+  "hero": {
+    "name": "Montaherul Islam",
+    "headline": "Montaherul Islam",
+    "subHeadline": "Engineering Resilient Full-Stack Systems.",
+    "availabilityText": "Available for Full-Stack & Remote Roles",
+    "showAvailability": true,
+    "stackLine": "ASP.NET Core • C# • SQL Server • React • AI Systems",
+    "bio": "Building modern, secure web applications from Chattogram, Bangladesh — from relational database schemas to responsive interfaces.",
+    "portraitImageUrl": "/images/portrait.jpg"
+  },
+  "about": {
+    "title": "Full Stack Web Developer",
+    "bio": "B.Sc. in Computer Science & Engineering student at International Islamic University Chittagong (IIUC), Class of 2027. Focused on ASP.NET Core, C#, SQL Server, React, cybersecurity, and AI-assisted systems.",
+    "bioSecondary": "I care about clean architecture, defensive security, and shipping systems that keep working long after launch day.",
+    "location": "Chattogram, Bangladesh",
+    "pillars": [
+      {
+        "title": "Web Engineering",
+        "text": "Responsive UIs, REST APIs, and scalable database-backed systems."
+      },
+      {
+        "title": "Security Mindset",
+        "text": "Role-based access, safe authentication, and defensive architecture."
+      },
+      {
+        "title": "AI Exploration",
+        "text": "Multi-agent systems and practical ML applications."
+      }
+    ],
+    "stats": [
+      { "value": "8+", "label": "Projects built" },
+      { "value": "10+", "label": "Technologies" },
+      { "value": "IIUC", "label": "CSE · Class of 2027" }
+    ]
+  },
+  "projects": [
+    {
+      "id": "caresynapse",
+      "title": "CareSynapse",
+      "kind": "Flagship — Healthcare Platform",
+      "flagship": true,
+      "category": "Web Apps",
+      "accent": "cyan",
+      "summary": "Referral and hospital-capacity platform helping patients and doctors find facilities faster, with role-based views for patients, doctors, ambulance teams, and admins.",
+      "problem": "Patients and doctors waste critical time phoning hospitals to check bed and ICU capacity, and referrals move through informal channels with no shared, trusted view of availability.",
+      "architecture": "A central capacity-and-referral service with role-based views: patients search facilities, doctors create and track referrals, ambulance teams see dispatch-relevant status, and admins manage capacity data.",
+      "role": "Full-stack development — data model, role-based workflows, and responsive interfaces.",
+      "stack": ["JavaScript", "Node.js", "Healthcare"],
+      "features": [
+        "Role-based views for patients, doctors, ambulance teams, and admins",
+        "Shared hospital-capacity view to speed up facility matching",
+        "Structured referral flow from request to acceptance"
+      ],
+      "github": "https://github.com/montaherul/CareSynapse",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "iiuc-map",
+      "title": "IIUC Live Campus Map",
+      "kind": "Flagship — Live Map",
+      "flagship": true,
+      "category": "Web Apps",
+      "accent": "violet",
+      "summary": "Interactive campus map with place search, directions, and opt-in live location sharing, built with a team of 8 students.",
+      "problem": "New students cannot easily find classrooms, offices, or facilities on a large campus, and there is no friendly way to meet up or share live arrival status.",
+      "architecture": "Leaflet/MapLibre-powered interactive map with place search and routing, plus a Node.js + Socket.IO realtime layer for opt-in live location sharing.",
+      "role": "Team of 8 students — map UI, place search, and realtime location features.",
+      "stack": ["Leaflet", "MapLibre", "Node.js", "Socket.IO"],
+      "features": [
+        "Place search and directions across campus",
+        "Opt-in live location sharing over WebSockets",
+        "Mobile-friendly interactive map experience"
+      ],
+      "github": "https://github.com/montaherul/IIUC_Map",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "edupilot",
+      "title": "EduPilot AI",
+      "kind": "Flagship — AI Tutoring",
+      "flagship": true,
+      "category": "AI & Data",
+      "accent": "cyan",
+      "summary": "Multi-agent AI tutoring system using Bayesian Knowledge Tracing to track student mastery and adapt lessons to each learner.",
+      "problem": "One-size-fits-all lessons ignore what each student actually knows, so learners either repeat mastered material or fall behind on hidden knowledge gaps.",
+      "architecture": "A multi-agent pipeline (FastAPI services orchestrated with LangGraph) where Bayesian Knowledge Tracing estimates per-concept mastery and selects the next lesson accordingly.",
+      "role": "AI system design — mastery modelling, agent orchestration, and FastAPI services.",
+      "stack": ["Python", "LangGraph", "FastAPI", "Machine Learning"],
+      "features": [
+        "Bayesian Knowledge Tracing for per-concept mastery estimates",
+        "Multi-agent lesson planning that adapts to each student",
+        "FastAPI backend serving tutoring decisions in realtime"
+      ],
+      "github": "https://github.com/montaherul/edupilotai",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "school-erp",
+      "title": "School Management System",
+      "kind": "Management System",
+      "flagship": false,
+      "category": "Web Apps",
+      "accent": "violet",
+      "summary": "Full school ERP covering admissions, attendance, examinations, fees, employee management, and reporting with RBAC.",
+      "problem": "Schools run admissions, attendance, exams, and fees across disconnected spreadsheets and paper records, making reporting slow and error-prone.",
+      "architecture": "ASP.NET Core 8 layered application with EF Core and SQL Server, role-based access control, and module-wise workflows for each school office.",
+      "role": "Full-stack development — schema design, RBAC, and business modules.",
+      "stack": ["ASP.NET Core 8", "EF Core", "SQL Server", "C#"],
+      "features": [
+        "Admissions, attendance, examinations, and fee modules",
+        "Employee management and reporting dashboards",
+        "Role-based access control per staff role"
+      ],
+      "github": "https://github.com/montaherul",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "hospital-ms",
+      "title": "Hospital Management System",
+      "kind": "Management System",
+      "flagship": false,
+      "category": "Web Apps",
+      "accent": "cyan",
+      "summary": "Patient, doctor, and operations platform built on a clean relational schema and role-based workflows.",
+      "problem": "Hospital front-desk and clinical operations need one reliable record tying patients, doctors, appointments, and billing together.",
+      "architecture": "ASP.NET Core application over a normalized SQL Server schema, with role-based workflows separating patient, doctor, and admin operations.",
+      "role": "Back-end and database design — relational schema, workflows, and access rules.",
+      "stack": ["ASP.NET Core", "SQL Server", "C#"],
+      "features": [
+        "Patient and doctor management on a clean relational schema",
+        "Role-based operational workflows",
+        "Structured SQL Server data layer with EF Core access"
+      ],
+      "github": "https://github.com/montaherul",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "course-enrollment",
+      "title": "Course Enrollment System",
+      "kind": "Management System",
+      "flagship": false,
+      "category": "Web Apps",
+      "accent": "violet",
+      "summary": "Student and admin registration platform with prerequisite validation and structured workflows.",
+      "problem": "Manual course registration allows prerequisite violations and scheduling conflicts, creating a heavy correction workload for administrators.",
+      "architecture": "Java application with a SQL data layer enforcing prerequisite rules at registration time, plus admin tooling for catalogue and enrolment management.",
+      "role": "Application logic — prerequisite validation and registration workflows.",
+      "stack": ["Java", "SQL", "RBAC"],
+      "features": [
+        "Prerequisite validation before enrolment is accepted",
+        "Separate student and admin experiences via RBAC",
+        "Structured registration workflow with clear error feedback"
+      ],
+      "github": "https://github.com/montaherul",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "smart-shop",
+      "title": "Smart Shop",
+      "kind": "Front End",
+      "flagship": false,
+      "category": "Front End",
+      "accent": "cyan",
+      "summary": "Multi-page responsive e-commerce storefront — home, catalog, product details, checkout, and reviews.",
+      "problem": "Small stores need a fast, credible online storefront that works well on phones without a heavy framework stack.",
+      "architecture": "Hand-built multi-page front end in semantic HTML, modern CSS, and vanilla JavaScript — fast first paint and fully responsive layouts.",
+      "role": "Front-end development — responsive pages, catalog, and checkout flow UI.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "features": [
+        "Home, catalog, product details, checkout, and reviews pages",
+        "Fully responsive from small phones to desktop",
+        "No framework overhead — fast, lightweight pages"
+      ],
+      "github": "https://github.com/montaherul",
+      "liveUrl": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "tic-tac-toe",
+      "title": "Tic Tac Toe Game",
+      "kind": "Browser Game",
+      "flagship": false,
+      "category": "Front End",
+      "accent": "violet",
+      "summary": "Two-player responsive browser game with score tracking.",
+      "problem": "A quick, polished two-player game that works instantly in any browser with no setup.",
+      "architecture": "Vanilla JavaScript game logic with DOM rendering, win/draw detection, and persistent score tracking across rounds.",
+      "role": "Front-end development — game logic and responsive board UI.",
+      "stack": ["JavaScript", "HTML", "CSS"],
+      "features": [
+        "Two-player local gameplay with win/draw detection",
+        "Score tracking across rounds",
+        "Responsive board that plays well on touch screens"
+      ],
+      "github": "https://github.com/montaherul",
+      "liveUrl": "",
+      "imageUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "period": "Aug 2026 — Oct 2026",
+      "title": "Software Development Intern",
+      "org": "Unifera IT · Remote",
+      "description": "Built responsive web interfaces, worked on REST APIs and database tasks using JavaScript, ASP.NET Core, SQL Server, and Git in a remote team."
+    },
+    {
+      "period": "2022 — Present",
+      "title": "B.Sc. in Computer Science & Engineering",
+      "org": "IIUC · Expected July 2027",
+      "description": "Focused on software engineering, databases, computer networks, and cybersecurity with hands-on projects in C#, SQL, data structures, and full-stack web dev."
+    }
+  ],
+  "certificates": [
+    {
+      "title": "IIUC CSE Fest 2026",
+      "kind": "Certificate of Appreciation",
+      "issuer": "Dept. of CSE, IIUC",
+      "date": "2026",
+      "image": "/images/certCse.jpg"
+    },
+    {
+      "title": "CyberQuest 101: From Curiosity to Exploits",
+      "kind": "Workshop",
+      "issuer": "IIUC Cyber Security Club",
+      "date": "Sep 2025",
+      "image": "/images/certCyber.jpg"
+    },
+    {
+      "title": "Deep Learning in Biomedical Image Analysis",
+      "kind": "Seminar",
+      "issuer": "IEEE CS IIUC Student Branch",
+      "date": "Nov 2025",
+      "image": "/images/certIeee.jpg"
+    },
+    {
+      "title": "Thesis Roadmap Workshop",
+      "kind": "Certificate of Completion",
+      "issuer": "Compete With Hikmah",
+      "date": "Sep 2026",
+      "image": "/images/certThesis.jpg"
+    }
+  ],
+  "skills": [
+    { "name": "Languages", "skills": ["C#", "JavaScript", "Java", "Python", "C++", "SQL"] },
+    { "name": "Back End", "skills": ["ASP.NET Core", "Node.js", "Express", "REST APIs", "Entity Framework"] },
+    { "name": "Front End", "skills": ["React", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"] },
+    { "name": "Database & Tools", "skills": ["SQL Server", "MySQL", "MongoDB", "Git & GitHub", "VS Code"] },
+    { "name": "Exploring", "skills": ["Cybersecurity", "Machine Learning", "UI/UX Design", "Clean Architecture"] }
+  ],
+  "contact": {
+    "email": "islammontaherul@gmail.com",
+    "github": "https://github.com/montaherul",
+    "linkedin": "https://linkedin.com/in/montaherul",
+    "website": "https://montaherulislam.me",
+    "footerHeading": "Let’s build something that lasts.",
+    "copyright": "© 2026 Montaherul Islam"
+  },
+  "appearance": {
+    "intensity3d": "High"
+  }
+}
