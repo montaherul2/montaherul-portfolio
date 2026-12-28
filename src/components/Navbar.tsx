@@ -7,6 +7,7 @@ import { usePortfolio } from "../context/PortfolioContext";
 const LINKS = [
   { label: "About", id: "about" },
   { label: "Projects", id: "projects" },
+  { label: "GitHub", id: "github" },
   { label: "Experience", id: "experience" },
   { label: "Skills", id: "skills" },
   { label: "Certificates", id: "certificates" },

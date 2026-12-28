@@ -21,7 +21,7 @@ export default function Timeline() {
       />
       <div className="relative">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Experience & Education"
           title="The path so far."
           description="Industry experience in a remote team, alongside a CSE degree focused on software, databases, networks, and security."

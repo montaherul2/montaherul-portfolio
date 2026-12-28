@@ -25,18 +25,90 @@ export default function Skills() {
   );
   const [active, setActive] = useState<string>("All");
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [radius, setRadius] = useState(170);
+  const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const radiusRef = useRef(170);
+  const activeRef = useRef("All");
+  const categoriesRef = useRef<string[]>([]);
+  const visibleRef = useRef(true);
+  const rotRef = useRef({ yaw: 0, pitch: -0.16, paused: false, dragging: false, lastX: 0, lastY: 0 });
   const points = useMemo(() => spherePoints(ALL.length), [ALL.length]);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  useEffect(() => {
+    categoriesRef.current = ALL.map((a) => a.category);
+  }, [ALL]);
 
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const measure = () => setRadius(Math.max(110, Math.min(230, el.clientWidth / 2 - 30)));
+    const measure = () =>
+      (radiusRef.current = Math.max(105, Math.min(225, el.clientWidth / 2 - 36)));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
   }, []);
+
+  // JS-driven rotation: depth-based opacity/scale per tag (works everywhere,
+  // unlike CSS backface-visibility tricks). Pauses on hover / while dragging /
+  // when off-screen / with prefers-reduced-motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rotRef.current.paused = true;
+    }
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!visibleRef.current) return;
+      const rot = rotRef.current;
+      if (!rot.paused && !rot.dragging) rot.yaw += 0.0032;
+      const radius = radiusRef.current;
+      const cosY = Math.cos(rot.yaw);
+      const sinY = Math.sin(rot.yaw);
+      const cosX = Math.cos(rot.pitch);
+      const sinX = Math.sin(rot.pitch);
+      const activeCat = activeRef.current;
+      tagRefs.current.forEach((el, i) => {
+        const p = points[i];
+        if (!el || !p) return;
+        // rotateY then rotateX
+        const x1 = p.x * cosY + p.z * sinY;
+        const z1 = -p.x * sinY + p.z * cosY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+        const depth = (z2 + 1) / 2; // 0 back → 1 front
+        const lit = activeCat === "All" || categoriesRef.current[i] === activeCat;
+        el.style.transform = `translate(-50%, -50%) translate3d(${x1 * radius}px, ${y2 * radius}px, ${z2 * radius}px) scale(${0.74 + depth * 0.34})`;
+        el.style.opacity = lit ? `${0.32 + depth * 0.68}` : `${(0.32 + depth * 0.68) * 0.18}`;
+        el.style.zIndex = `${Math.round(depth * 20) + (lit ? 30 : 0)}`;
+        const litKey = lit ? "1" : "0";
+        if (el.dataset.lit !== litKey) {
+          el.dataset.lit = litKey;
+          el.style.borderColor = lit ? "rgba(0,229,255,0.5)" : "rgba(255,255,255,0.1)";
+          el.style.background = lit ? "rgba(0,229,255,0.09)" : "rgba(255,255,255,0.03)";
+          el.style.color = lit ? "#a5f3fc" : "#94a3b8";
+          el.style.boxShadow =
+            lit && activeCat !== "All" ? "0 0 18px rgba(0,229,255,0.35)" : "0 0 10px rgba(0,0,0,0.35)";
+          el.style.textShadow = lit ? "0 0 12px rgba(0,229,255,0.65)" : "none";
+        }
+      });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [points]);
 
   useEffect(() => {
     if (active !== "All" && !skillCategories.some((c) => c.name === active)) setActive("All");
@@ -52,10 +124,10 @@ export default function Skills() {
       />
       <div className="relative">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Skills"
           title="The tech orbit."
-          description="A rotating 3D-style tag sphere of everything in the toolkit. Pick a category to light up its nodes — hover the sphere to pause it."
+          description="A rotating 3D-style tag sphere of everything in the toolkit. Pick a category to light up its nodes — drag the sphere to spin it, hover to pause."
         />
 
         <div className="mb-10 flex flex-wrap justify-center gap-2.5">
@@ -77,38 +149,60 @@ export default function Skills() {
 
         <div
           ref={wrapRef}
-          className="sphere-wrap relative mx-auto flex h-[380px] max-w-3xl items-center justify-center sm:h-[460px]"
+          className="relative mx-auto flex h-[380px] max-w-3xl cursor-grab touch-pan-y items-center justify-center select-none active:cursor-grabbing sm:h-[460px]"
           style={{ perspective: "1100px" }}
-          aria-label="Rotating skill tag cloud"
+          aria-label="Rotating skill tag cloud — drag to spin, hover to pause"
+          onMouseEnter={() => {
+            rotRef.current.paused = true;
+          }}
+          onMouseLeave={() => {
+            rotRef.current.paused = false;
+          }}
+          onPointerDown={(e) => {
+            const rot = rotRef.current;
+            rot.dragging = true;
+            rot.lastX = e.clientX;
+            rot.lastY = e.clientY;
+            (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const rot = rotRef.current;
+            if (!rot.dragging) return;
+            rot.yaw += (e.clientX - rot.lastX) * 0.006;
+            rot.pitch = Math.max(-0.95, Math.min(0.95, rot.pitch + (e.clientY - rot.lastY) * 0.004));
+            rot.lastX = e.clientX;
+            rot.lastY = e.clientY;
+          }}
+          onPointerUp={() => {
+            rotRef.current.dragging = false;
+          }}
+          onPointerCancel={() => {
+            rotRef.current.dragging = false;
+          }}
         >
           {/* orbit rings */}
           <div className="ring-spin pointer-events-none absolute h-[300px] w-[300px] rounded-full border border-dashed border-accent/20 sm:h-[400px] sm:w-[400px]" aria-hidden="true" />
           <div className="pointer-events-none absolute h-[230px] w-[230px] rounded-full border border-violet-accent/15 sm:h-[300px] sm:w-[300px]" aria-hidden="true" />
 
-          <div className="sphere-rotor relative h-0 w-0">
-            {ALL.map((skill, i) => {
-              const p = points[i];
-              const lit = matches(skill.category);
-              return (
-                <span
-                  key={`${skill.name}-${i}`}
-                  className="font-mono absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-1.5 text-[11px] whitespace-nowrap transition-all duration-500 sm:text-xs"
-                  style={{
-                    transform: `translate3d(${p.x * radius}px, ${p.y * radius}px, ${p.z * radius}px)`,
-                    backfaceVisibility: "hidden",
-                    borderColor: lit ? "rgba(0,229,255,0.45)" : "rgba(255,255,255,0.1)",
-                    background: lit ? "rgba(0,229,255,0.08)" : "rgba(255,255,255,0.03)",
-                    color: lit ? "#a5f3fc" : "#94a3b8",
-                    opacity: lit ? 1 : 0.22,
-                    boxShadow: lit && active !== "All" ? "0 0 18px rgba(0,229,255,0.35)" : "none",
-                    textShadow: lit ? "0 0 12px rgba(0,229,255,0.6)" : "none",
-                  }}
-                >
-                  {skill.name}
-                </span>
-              );
-            })}
+          {/* tags are positioned every frame by the rAF loop above */}
+          <div className="relative h-0 w-0" style={{ transformStyle: "preserve-3d" }}>
+            {ALL.map((skill, i) => (
+              <span
+                key={`${skill.name}-${i}`}
+                ref={(el) => {
+                  tagRefs.current[i] = el;
+                }}
+                data-lit={matches(skill.category) ? "1" : "0"}
+                className="font-mono pointer-events-none absolute top-0 left-0 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] whitespace-nowrap text-muted sm:text-xs"
+                style={{ transform: "translate(-50%, -50%)", willChange: "transform, opacity" }}
+              >
+                {skill.name}
+              </span>
+            ))}
           </div>
+          <p className="font-mono pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.25em] whitespace-nowrap text-muted/60 uppercase">
+            Drag to spin · hover to pause
+          </p>
         </div>
 
         <div className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-5">

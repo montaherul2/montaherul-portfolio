@@ -144,18 +144,6 @@ body {
   animation: blink-caret 1s step-end infinite;
 }
 
-@keyframes sphere-spin {
-  from { transform: rotateX(-12deg) rotateY(0deg); }
-  to { transform: rotateX(-12deg) rotateY(360deg); }
-}
-.sphere-rotor {
-  transform-style: preserve-3d;
-  animation: sphere-spin 46s linear infinite;
-}
-.sphere-wrap:hover .sphere-rotor {
-  animation-play-state: paused;
-}
-
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -173,7 +161,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sphere-rotor,
   .floaty,
   .ring-spin,
   .live-dot {

@@ -30,7 +30,7 @@ export default function Certificates() {
       />
       <div className="relative">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow="Certificates"
           title="Credentials & milestones."
           description="Workshops, seminars, and appreciation awards from IIUC’s CSE community — click any card to view it full-screen."

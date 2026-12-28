@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
+import GithubSection from "./components/GithubSection";
 import Timeline from "./components/Timeline";
 import Certificates from "./components/Certificates";
 import Skills from "./components/Skills";
@@ -61,6 +62,7 @@ function PortfolioSite() {
         <Hero onOpenTerminal={() => setTerminalOpen(true)} />
         <About />
         <Projects />
+        <GithubSection />
         <Timeline />
         <Certificates />
         <Skills />

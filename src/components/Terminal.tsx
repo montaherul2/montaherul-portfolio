@@ -23,6 +23,7 @@ const HELP = [
   "  skills     — grouped tech stack",
   "  projects   — flagship projects",
   "  contact    — email, GitHub, LinkedIn, website",
+  "  github     — live GitHub repos & activity summary",
   "  clear      — clear terminal output",
   "  admin      — open the admin panel (/admin)",
 ];
@@ -128,6 +129,31 @@ export default function Terminal({ open, onClose }: { open: boolean; onClose: ()
           `location  ${data.about.location}`,
         ];
         break;
+      case "github": {
+        let linesOut: string[] = [`github.com/montaherul — scroll to the GitHub section for all public repos + activity.`];
+        try {
+          const raw = localStorage.getItem("github_data_v1");
+          if (raw) {
+            const cached = JSON.parse(raw) as {
+              repos?: { name: string; language: string | null; stargazers_count: number }[];
+            };
+            const repos = cached.repos ?? [];
+            if (repos.length > 0) {
+              linesOut = [
+                `${repos.length} public repositories (cached from the GitHub API):`,
+                ...repos.slice(0, 6).map(
+                  (r) => `  ▸ ${r.name} — ${r.language ?? "—"} · ★ ${r.stargazers_count}`,
+                ),
+                `  …and ${Math.max(0, repos.length - 6)} more in the GitHub section below.`,
+              ];
+            }
+          }
+        } catch {
+          /* fall through to the generic line */
+        }
+        out = linesOut;
+        break;
+      }
       case "admin":
         out = ["Opening admin panel at /admin …"];
         window.setTimeout(() => {
