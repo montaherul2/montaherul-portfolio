@@ -7,27 +7,22 @@ import {
   ChevronDown,
   ChevronUp,
   CircleDot,
-  Eye,
-  Flag,
-  GitBranch,
   GitFork,
-  GitPullRequest,
   Link2,
   MapPin,
-  Plus,
   RefreshCw,
   Search,
   Star,
-  Trash2,
   Users,
 } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
 import SpotCard from "./SpotCard";
 import SectionHeading from "./SectionHeading";
 import { usePortfolio } from "../context/PortfolioContext";
+import ContributionsChart from "./ContributionsChart";
 
 const USERNAME = "montaherul";
-const CACHE_KEY = "github_data_v1";
+const CACHE_KEY = "github_data_v2"; // v2: events fetched over 2 pages for the contributions chart
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 interface GHProfile {
@@ -69,6 +64,8 @@ interface GHEvent {
   repo: { name: string; url: string };
   payload?: {
     action?: string;
+    size?: number;
+    distinct_size?: number;
     ref?: string | null;
     ref_type?: string;
     commits?: unknown[];
@@ -137,52 +134,6 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-function eventText(ev: GHEvent): { icon: typeof GitBranch; text: string; href?: string } {
-  const repo = ev.repo.name;
-  const repoUrl = `https://github.com/${repo}`;
-  const p = ev.payload ?? {};
-  switch (ev.type) {
-    case "PushEvent": {
-      const n = Array.isArray(p.commits) ? p.commits.length : 0;
-      return {
-        icon: GitBranch,
-        href: repoUrl,
-        text: `Pushed ${n > 0 ? `${n} commit${n === 1 ? "" : "s"} ` : ""}to ${p.ref ? p.ref.replace("refs/heads/", "") : "a branch"} in ${repo}`,
-      };
-    }
-    case "CreateEvent":
-      return {
-        icon: Plus,
-        href: repoUrl,
-        text: p.ref_type === "repository" ? `Created repository ${repo}` : `Created ${p.ref_type ?? "branch"} ${p.ref ?? ""} in ${repo}`.trim(),
-      };
-    case "ForkEvent":
-      return { icon: GitFork, href: p.forkee?.full_name ? `https://github.com/${p.forkee.full_name}` : repoUrl, text: `Forked ${repo}` };
-    case "WatchEvent":
-      return { icon: Star, href: repoUrl, text: `Starred ${repo}` };
-    case "PullRequestEvent":
-      return {
-        icon: GitPullRequest,
-        href: p.pull_request?.html_url ?? repoUrl,
-        text: `${p.action === "closed" ? "Closed" : "Opened"} a pull request in ${repo}${p.pull_request?.title ? `: “${p.pull_request.title}”` : ""}`,
-      };
-    case "IssuesEvent":
-      return {
-        icon: CircleDot,
-        href: p.issue?.html_url ?? repoUrl,
-        text: `${p.action === "closed" ? "Closed" : "Opened"} an issue in ${repo}${p.issue?.title ? `: “${p.issue.title}”` : ""}`,
-      };
-    case "DeleteEvent":
-      return { icon: Trash2, href: repoUrl, text: `Deleted ${p.ref_type ?? "ref"} ${p.ref ?? ""} in ${repo}`.trim() };
-    case "ReleaseEvent":
-      return { icon: Flag, href: repoUrl, text: `Published a release in ${repo}` };
-    case "MemberEvent":
-      return { icon: Users, href: repoUrl, text: `Joined ${repo} as a collaborator` };
-    default:
-      return { icon: Eye, href: repoUrl, text: `Activity in ${repo}` };
-  }
-}
-
 type SortMode = "updated" | "stars" | "forks" | "name";
 
 export default function GithubSection() {
@@ -203,10 +154,11 @@ export default function GithubSection() {
     if (!cached) setLoading(true);
     (async () => {
       try {
-        const [profileRes, reposRes, eventsRes] = await Promise.allSettled([
+        const [profileRes, reposRes, eventsRes, eventsRes2] = await Promise.allSettled([
           fetchJson<GHProfile>(`https://api.github.com/users/${USERNAME}`),
           fetchJson<GHRepo[]>(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated&type=owner`),
-          fetchJson<GHEvent[]>(`https://api.github.com/users/${USERNAME}/events/public?per_page=30`),
+          fetchJson<GHEvent[]>(`https://api.github.com/users/${USERNAME}/events/public?per_page=100&page=1`),
+          fetchJson<GHEvent[]>(`https://api.github.com/users/${USERNAME}/events/public?per_page=100&page=2`),
         ]);
         if (cancelled) return;
         if (profileRes.status !== "fulfilled" || reposRes.status !== "fulfilled") {
@@ -216,7 +168,10 @@ export default function GithubSection() {
           fetchedAt: Date.now(),
           profile: profileRes.value,
           repos: reposRes.value,
-          events: eventsRes.status === "fulfilled" ? eventsRes.value : [],
+          events: [
+            ...(eventsRes.status === "fulfilled" ? eventsRes.value : []),
+            ...(eventsRes2.status === "fulfilled" ? eventsRes2.value : []),
+          ],
         };
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify(next));
@@ -272,34 +227,7 @@ export default function GithubSection() {
   // Top 6 by default; "See all" expands to the full filtered list
   const visibleRepos = expanded ? allFilteredRepos : allFilteredRepos.slice(0, 6);
 
-  // Public activity, strictly newest → oldest (GitHub timeline order)
-  const sortedEvents = useMemo(() => {
-    if (!cache) return [];
-    return [...cache.events].sort(
-      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-    );
-  }, [cache]);
 
-  const eventGroups = useMemo(() => {
-    const groups: { label: string; items: GHEvent[] }[] = [];
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(today.getDate() - 1);
-    const fmt = (d: Date) => d.toDateString();
-    for (const ev of sortedEvents) {
-      const d = new Date(ev.created_at);
-      const label =
-        fmt(d) === fmt(today)
-          ? "Today"
-          : fmt(d) === fmt(yesterday)
-            ? "Yesterday"
-            : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-      const last = groups[groups.length - 1];
-      if (last && last.label === label) last.items.push(ev);
-      else groups.push({ label, items: [ev] });
-    }
-    return groups;
-  }, [sortedEvents]);
 
   const totalStars = useMemo(() => (cache ? cache.repos.reduce((n, r) => n + r.stargazers_count, 0) : 0), [cache]);
   const profile = cache?.profile;
@@ -617,78 +545,18 @@ export default function GithubSection() {
               </div>
             )}
 
-            {/* ---------- public activity ---------- */}
-            {sortedEvents.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-12"
-              >
-                <SpotCard className="p-6 sm:p-8" tilt={false}>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="font-display flex items-center gap-2.5 text-xl font-bold text-ink">
-                      <GitBranch size={20} className="text-accent" /> Recent public activity
-                    </h3>
-                    <span className="font-mono text-[10px] text-muted/70">via the GitHub Events API · updated {timeAgo(new Date(cache.fetchedAt).toISOString())}</span>
-                  </div>
-                  {/* chronological timeline — newest first, grouped by day (GitHub order) */}
-                  <div className="relative mt-8">
-                    <div
-                      className="absolute top-1 bottom-1 left-[17px] w-px bg-gradient-to-b from-accent/60 via-violet-accent/40 to-transparent"
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-7">
-                      {eventGroups.slice(0, 6).map((group) => (
-                        <div key={group.label}>
-                          <p className="font-mono mb-3 pl-12 text-[11px] font-bold tracking-[0.2em] text-accent uppercase">
-                            {group.label}
-                          </p>
-                          <ul className="space-y-4">
-                            {group.items.map((ev) => {
-                              const item = eventText(ev);
-                              const Icon = item.icon;
-                              return (
-                                <motion.li
-                                  key={ev.id}
-                                  initial={{ opacity: 0, x: -12 }}
-                                  whileInView={{ opacity: 1, x: 0 }}
-                                  viewport={{ once: true, margin: "-40px" }}
-                                  transition={{ duration: 0.4 }}
-                                  className="relative flex items-start gap-3.5 pl-0"
-                                >
-                                  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-[#0a0a10] text-accent shadow-[0_0_14px_rgba(0,229,255,0.15)]">
-                                    <Icon size={15} />
-                                  </span>
-                                  <div className="min-w-0 flex-1 pt-1">
-                                    {item.href ? (
-                                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm text-slate-300 transition-colors hover:text-accent">
-                                        {item.text}
-                                      </a>
-                                    ) : (
-                                      <p className="text-sm text-slate-300">{item.text}</p>
-                                    )}
-                                    <p className="font-mono mt-0.5 text-[10px] text-muted/70">
-                                      {new Date(ev.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} · {timeAgo(ev.created_at)}
-                                    </p>
-                                  </div>
-                                </motion.li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <p className="mt-4 border-t border-white/6 pt-4 text-[11px] leading-relaxed text-muted/70">
-                    Only public activity can be shown here: GitHub exposes private repositories and events only to the
-                    account owner via an authenticated token, and tokens must never be embedded in a public static
-                    site. Everything public — all {cache.repos.length} repositories above — is included.
-                  </p>
-                </SpotCard>
-              </motion.div>
-            )}
+            {/* ---------- contributions chart ---------- */}
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-12"
+            >
+              <SpotCard className="p-6 sm:p-8" tilt={false}>
+                <ContributionsChart events={cache.events} />
+              </SpotCard>
+            </motion.div>
           </>
         )}
       </div>
