@@ -305,7 +305,9 @@ a{color:var(--lime)}
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,transparent 92%);
   mask-image:linear-gradient(180deg,transparent,#000 32%,transparent 92%)}
 .hero-copy,.badge-scene{position:relative;z-index:2}
-.hero-copy{transform-style:preserve-3d}
+.hero-copy{grid-column:1;transform-style:preserve-3d}
+.badge-scene{grid-column:2}
+@media (max-width:920px){.hero-copy,.badge-scene{grid-column:1}}
 .hero h1{text-shadow:0 2px 0 rgba(101,163,13,.35),0 14px 34px rgba(0,0,0,.55)}
 
 /* Orbit rings + floating chips around the badge */
