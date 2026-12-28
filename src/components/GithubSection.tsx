@@ -4,6 +4,8 @@ import {
   ArrowUpRight,
   BookOpen,
   CalendarDays,
+  ChevronDown,
+  ChevronUp,
   CircleDot,
   Eye,
   Flag,
@@ -192,6 +194,7 @@ export default function GithubSection() {
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState<string>("All");
   const [sort, setSort] = useState<SortMode>("updated");
+  const [expanded, setExpanded] = useState(false); // false = top 6 only, true = see all
 
   useEffect(() => {
     const cached = loadCache();
@@ -245,7 +248,7 @@ export default function GithubSection() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name);
   }, [cache]);
 
-  const visibleRepos = useMemo(() => {
+  const allFilteredRepos = useMemo(() => {
     if (!cache) return [];
     const q = query.trim().toLowerCase();
     let list = cache.repos.filter((r) => {
@@ -265,6 +268,38 @@ export default function GithubSection() {
     });
     return list;
   }, [cache, query, language, sort]);
+
+  // Top 6 by default; "See all" expands to the full filtered list
+  const visibleRepos = expanded ? allFilteredRepos : allFilteredRepos.slice(0, 6);
+
+  // Public activity, strictly newest → oldest (GitHub timeline order)
+  const sortedEvents = useMemo(() => {
+    if (!cache) return [];
+    return [...cache.events].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+  }, [cache]);
+
+  const eventGroups = useMemo(() => {
+    const groups: { label: string; items: GHEvent[] }[] = [];
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    const fmt = (d: Date) => d.toDateString();
+    for (const ev of sortedEvents) {
+      const d = new Date(ev.created_at);
+      const label =
+        fmt(d) === fmt(today)
+          ? "Today"
+          : fmt(d) === fmt(yesterday)
+            ? "Yesterday"
+            : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+      const last = groups[groups.length - 1];
+      if (last && last.label === label) last.items.push(ev);
+      else groups.push({ label, items: [ev] });
+    }
+    return groups;
+  }, [sortedEvents]);
 
   const totalStars = useMemo(() => (cache ? cache.repos.reduce((n, r) => n + r.stargazers_count, 0) : 0), [cache]);
   const profile = cache?.profile;
@@ -404,7 +439,10 @@ export default function GithubSection() {
                 <Search size={16} className="shrink-0 text-muted" />
                 <input
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setExpanded(false);
+                  }}
                   placeholder="Search all repositories…"
                   className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted/60"
                   aria-label="Search repositories"
@@ -412,7 +450,10 @@ export default function GithubSection() {
               </label>
               <select
                 value={sort}
-                onChange={(e) => setSort(e.target.value as SortMode)}
+                onChange={(e) => {
+                  setSort(e.target.value as SortMode);
+                  setExpanded(false);
+                }}
                 className="glass font-mono rounded-full px-4 py-2.5 text-xs text-muted outline-none [&>option]:bg-[#0a0a10]"
                 aria-label="Sort repositories"
               >
@@ -427,7 +468,10 @@ export default function GithubSection() {
               {["All", ...languages].map((lang) => (
                 <button
                   key={lang}
-                  onClick={() => setLanguage(lang)}
+                  onClick={() => {
+                    setLanguage(lang);
+                    setExpanded(false);
+                  }}
                   aria-pressed={language === lang}
                   className={`font-mono rounded-full px-4 py-2 text-[11px] transition-all ${
                     language === lang
@@ -441,7 +485,8 @@ export default function GithubSection() {
             </div>
 
             <p className="font-mono mt-6 text-xs text-muted" role="status">
-              Showing {visibleRepos.length} of {cache.repos.length} public repositories
+              Showing {visibleRepos.length} of {allFilteredRepos.length} matching repositories
+              {allFilteredRepos.length !== cache.repos.length && ` · ${cache.repos.length} public in total`}
             </p>
 
             {/* ---------- repo grid ---------- */}
@@ -543,6 +588,26 @@ export default function GithubSection() {
               </AnimatePresence>
             </motion.div>
 
+            {allFilteredRepos.length > 6 && (
+              <div className="mt-8 text-center">
+                <button
+                  onClick={() => setExpanded((v) => !v)}
+                  className="glass font-mono inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs tracking-wide text-accent transition-all hover:border-accent/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.25)]"
+                  aria-expanded={expanded}
+                >
+                  {expanded ? (
+                    <>
+                      Show less <ChevronUp size={15} />
+                    </>
+                  ) : (
+                    <>
+                      See all {allFilteredRepos.length} repositories <ChevronDown size={15} />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
             {visibleRepos.length === 0 && (
               <div className="glass mt-4 rounded-3xl p-10 text-center">
                 <Search size={24} className="mx-auto text-muted" />
@@ -553,7 +618,7 @@ export default function GithubSection() {
             )}
 
             {/* ---------- public activity ---------- */}
-            {cache.events.length > 0 && (
+            {sortedEvents.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -568,29 +633,54 @@ export default function GithubSection() {
                     </h3>
                     <span className="font-mono text-[10px] text-muted/70">via the GitHub Events API · updated {timeAgo(new Date(cache.fetchedAt).toISOString())}</span>
                   </div>
-                  <ul className="mt-6 divide-y divide-white/6">
-                    {cache.events.slice(0, 12).map((ev) => {
-                      const item = eventText(ev);
-                      const Icon = item.icon;
-                      return (
-                        <li key={ev.id} className="flex items-start gap-3.5 py-3.5">
-                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/25 bg-accent/8 text-accent">
-                            <Icon size={15} />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            {item.href ? (
-                              <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm text-slate-300 transition-colors hover:text-accent">
-                                {item.text}
-                              </a>
-                            ) : (
-                              <p className="text-sm text-slate-300">{item.text}</p>
-                            )}
-                            <p className="font-mono mt-0.5 text-[10px] text-muted/70">{timeAgo(ev.created_at)}</p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  {/* chronological timeline — newest first, grouped by day (GitHub order) */}
+                  <div className="relative mt-8">
+                    <div
+                      className="absolute top-1 bottom-1 left-[17px] w-px bg-gradient-to-b from-accent/60 via-violet-accent/40 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-7">
+                      {eventGroups.slice(0, 6).map((group) => (
+                        <div key={group.label}>
+                          <p className="font-mono mb-3 pl-12 text-[11px] font-bold tracking-[0.2em] text-accent uppercase">
+                            {group.label}
+                          </p>
+                          <ul className="space-y-4">
+                            {group.items.map((ev) => {
+                              const item = eventText(ev);
+                              const Icon = item.icon;
+                              return (
+                                <motion.li
+                                  key={ev.id}
+                                  initial={{ opacity: 0, x: -12 }}
+                                  whileInView={{ opacity: 1, x: 0 }}
+                                  viewport={{ once: true, margin: "-40px" }}
+                                  transition={{ duration: 0.4 }}
+                                  className="relative flex items-start gap-3.5 pl-0"
+                                >
+                                  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-[#0a0a10] text-accent shadow-[0_0_14px_rgba(0,229,255,0.15)]">
+                                    <Icon size={15} />
+                                  </span>
+                                  <div className="min-w-0 flex-1 pt-1">
+                                    {item.href ? (
+                                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm text-slate-300 transition-colors hover:text-accent">
+                                        {item.text}
+                                      </a>
+                                    ) : (
+                                      <p className="text-sm text-slate-300">{item.text}</p>
+                                    )}
+                                    <p className="font-mono mt-0.5 text-[10px] text-muted/70">
+                                      {new Date(ev.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} · {timeAgo(ev.created_at)}
+                                    </p>
+                                  </div>
+                                </motion.li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                   <p className="mt-4 border-t border-white/6 pt-4 text-[11px] leading-relaxed text-muted/70">
                     Only public activity can be shown here: GitHub exposes private repositories and events only to the
                     account owner via an authenticated token, and tokens must never be embedded in a public static
